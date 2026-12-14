@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'self' file: blob:; object-src 'self' file: blob:; base-uri 'none'; form-action 'none'">
+  <title>EB-2 NIW Case Library</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232744b7'/%3E%3Cpath d='M9 6h14v20H9zM12 12h8m-8 4h8m-8 4h5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <style>/*STYLE*/</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true">
+        <rect x="0" y="0" width="36" height="36" rx="10" fill="#2d50bd"/>
+        <path d="M8.5 12V27H21" fill="none" stroke="#9eb8ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M13 7.5H24L28 11.5V23.5H13Z" fill="#fff"/>
+        <path d="M16.5 13H23.5M16.5 16.5H23.5M16.5 20H20" stroke="#2d50bd" stroke-width="1.65" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-prefix">EB-2 </span>NIW <span class="brand-case">Case </span>Library</span>
+    </div>
+    <nav class="tabs" aria-label="Collections">
+      <button data-scope="all" aria-pressed="true">All decisions <span id="totalAll">–</span></button>
+      <button data-scope="references" aria-pressed="false">References <span id="totalRefs">2</span></button>
+      <button data-scope="review" aria-pressed="false">Review list <span id="totalReview">–</span></button>
+      <button data-scope="selected" aria-pressed="false">Selected <span id="totalSelected">0</span></button>
+    </nav>
+    <div class="top-actions">
+      <span id="saveState" role="status"></span>
+      <button id="help" class="icon-btn" aria-label="Help and keyboard shortcuts" title="Help and shortcuts (?)" data-icon="help"></button>
+      <button id="export" class="btn blue"><span data-icon="export"></span>Export<span class="wide"> feedback</span></button>
+    </div>
+  </header>
+  <div id="scrim" hidden></div>
+  <aside id="sidebar" aria-label="Decision list">
+    <div class="sidebar-top">
+      <div class="progress-title">
+        <div><strong id="done">0</strong> reviewed</div><span id="percent">0%</span>
+        <button class="icon-btn only-mobile" id="closeList" aria-label="Close list" data-icon="close"></button>
+      </div>
+      <progress max="1" value="0" id="progress" aria-label="Review progress"></progress>
+      <label class="search">
+        <span data-icon="search"></span>
+        <input id="search" type="search" placeholder="Search decisions…" aria-label="Search case IDs, dates or opening text" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="filters">
+        <label class="picker"><select id="filter" aria-label="Filter by issue or source"></select><span data-icon="down"></span></label>
+        <label class="picker"><select id="status" aria-label="Filter by review status">
+          <option value="">All statuses</option><option value="open">Unreviewed</option><option value="done">Reviewed</option>
+          <option value="after">Prefer after</option><option value="before">Prefer before</option>
+          <option value="fix">Needs work</option><option value="comment">With feedback</option>
+        </select><span data-icon="down"></span></label>
+      </div>
+    </div>
+    <div class="list-tools">
+      <label title="Select or clear all matching decisions"><input type="checkbox" id="selectAll"><span id="count"></span></label>
+      <button id="sort" type="button" title="Reverse date order">Newest first <span data-icon="sort"></span></button>
+    </div>
+    <div id="list" tabindex="0" aria-label="Matching decisions"></div>
+    <nav id="toc" aria-label="Document contents" hidden></nav>
+    <div class="side-bottom" id="selectionBar" hidden>
+      <button id="seeSelection"></button>
+      <button id="clearSelection" title="Clear all selections">Clear</button>
+    </div>
+  </aside>
+  <main>
+    <div id="placeholder" class="placeholder" role="status">
+      <div class="loader"></div><h2>Opening the decisions…</h2>
+      <noscript>Open this file in a browser with JavaScript enabled.</noscript>
+    </div>
+    <article id="document" hidden>
+      <div class="case-bar">
+        <button id="showList" class="icon-btn" aria-label="Toggle case list" title="Toggle case list" data-icon="sidebar"></button>
+        <div class="case-title">
+          <h1 id="heading"></h1>
+          <div class="meta" id="meta"></div>
+        </div>
+        <div class="case-actions">
+          <button id="selectCurrent" class="icon-btn" aria-label="Select this decision" aria-pressed="false" title="Select this decision (S)" data-icon="bookmark"></button>
+          <button id="details" class="icon-btn" title="Case and source details" aria-label="Case and source details" data-icon="info"></button>
+          <div class="pdf-buttons">
+            <button class="btn outline" id="togglePdf" aria-controls="pdfPane" aria-pressed="false" title="Compare with the original PDF (P)"><span data-icon="pdf"></span><span id="pdfLabel">Show PDF</span></button>
+            <a class="btn outline" id="pdf" target="_blank" rel="noopener" title="Open the original PDF in a new tab" data-icon="external"></a>
+          </div>
+          <div class="pager">
+            <button class="icon-btn" id="previous" title="Previous decision (K)" aria-label="Previous decision" data-icon="left"></button>
+            <span id="position"></span>
+            <button class="icon-btn" id="forward" title="Next decision (J)" aria-label="Next decision" data-icon="right"></button>
+          </div>
+        </div>
+      </div>
+      <section class="issue" aria-label="Issue for review" id="issue" hidden></section>
+      <section id="referenceBar" aria-label="Reference navigation" hidden>
+        <span id="refNotice"></span>
+        <select id="jumpSection" aria-label="Jump to section"></select>
+        <select id="jumpNote" aria-label="Jump to note"></select>
+      </section>
+      <div class="toolbar">
+        <div class="segments" aria-label="Reading mode">
+          <button data-mode="compare" aria-pressed="true"><span data-icon="split"></span>Compare</button>
+          <button data-mode="b" aria-pressed="false">Before</button>
+          <button data-mode="a" aria-pressed="false">After</button>
+        </div>
+        <div class="toolbar-end">
+          <label id="changesToggle" class="switch"><input type="checkbox" id="changesOnly" checked><span class="track"></span>Changes only</label>
+          <div class="change-nav" id="changeNav">
+            <button id="prevChange" class="icon-btn" aria-label="Previous change" title="Previous change ([)" data-icon="up"></button>
+            <span id="changeCount"></span>
+            <button id="nextChange" class="icon-btn" aria-label="Next change" title="Next change (])" data-icon="down"></button>
+          </div>
+          <div class="text-size">
+            <button id="smaller" title="Smaller text" aria-label="Smaller text">A<span>−</span></button>
+            <button id="larger" title="Larger text" aria-label="Larger text">A<span>+</span></button>
+          </div>
+          <button id="top" class="icon-btn" data-icon="toTop" title="Top of decision" aria-label="Top of decision"></button>
+        </div>
+      </div>
+      <div id="readingArea">
+        <section id="pdfPane" aria-label="Original PDF" hidden>
+          <div class="pdf-heading">
+            <strong id="sourceLabel">Original PDF</strong>
+            <button id="matchPdf" title="Go to the page where the visible text starts"><span data-icon="jump"></span><span id="matchLabel">Match text</span></button>
+            <a id="officialPdf" target="_blank" rel="noopener noreferrer" title="Open the official online source"><span id="officialLabel">Official PDF</span> <span data-icon="external"></span></a>
+          </div>
+          <div id="pdfViewer"></div>
+          <input id="choosePdf" type="file" accept=".pdf,application/pdf" hidden>
+        </section>
+        <div id="divider" tabindex="0" role="separator" aria-label="Resize PDF and text panes" aria-controls="pdfPane textPane" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50" aria-orientation="vertical" title="Drag to resize. Double-click to reset." hidden></div>
+        <div id="textPane">
+          <div class="column-head" id="columnHead"></div>
+          <section id="reader" tabindex="0" aria-label="Decision text"></section>
+        </div>
+      </div>
+      <footer id="reviewBar">
+        <div id="attachmentBar" hidden></div>
+        <div class="actions">
+          <fieldset class="verdicts" aria-label="Review choice">
+            <button data-verdict="before" aria-pressed="false" title="Prefer the previous extraction (1)"><span data-icon="undo"></span>Prefer before</button>
+            <button data-verdict="after" aria-pressed="false" title="Prefer the updated extraction (2)"><span data-icon="check"></span>Prefer after</button>
+            <button data-verdict="fix" aria-pressed="false" title="Flag for correction (3)"><span data-icon="flag"></span>Needs work</button>
+          </fieldset>
+          <label class="comment">
+            <span data-icon="comment"></span>
+            <textarea id="comment" autocomplete="off" rows="1" aria-label="Feedback on this decision" placeholder="Add feedback…" maxlength="12000"></textarea>
+          </label>
+          <button id="next" class="btn blue" title="Next decision (J)">Next<span data-icon="right"></span></button>
+        </div>
+        <div class="helper" id="helper"></div>
+      </footer>
+    </article>
+  </main>
+</div>
+<div class="quote-btn" id="quoteTools" hidden>
+  <button id="quote"><span data-icon="quote"></span>Quote</button>
+  <button id="placeNote" hidden></button>
+  <button id="locatePdf" hidden></button>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="modal"><div class="dialog-head"><h2 id="modalTitle"></h2><button class="icon-btn" id="closeModal" aria-label="Close dialog" data-icon="close"></button></div><div id="modalBody"></div></dialog>
+<!--CASES-->
+<script>/*APP*/</script>
+</body>
+</html>

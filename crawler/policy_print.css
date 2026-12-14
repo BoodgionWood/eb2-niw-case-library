@@ -1,0 +1,30 @@
+@page {
+  size: Letter;
+  margin: 54pt 56pt 58pt;
+  @top-left { content: "USCIS POLICY MANUAL    /    6 USCIS-PM F.5"; }
+  @top-right { content: "Chapter 5"; }
+  @bottom-left { content: "LOCAL PRINT COPY    /    USCIS HTML"; }
+  @bottom-right { content: counter(page) "   /   " counter(pages); }
+  font: bold 8pt "Liberation Sans", sans-serif;
+  color: #475e72;
+}
+body { margin: 0; font: 11.6pt/1.42 "Liberation Serif", serif; color: #172537; }
+header, h1, h2, h3, h4, th { font-family: "Liberation Sans", sans-serif; }
+header { font-size: 10pt; line-height: 1.45; border-top: 2pt solid #1e507b; padding-top: 11pt; color: #415873; }
+h1 { font-size: 25pt; line-height: 1.1; margin: 18pt 0 22pt; color: #143b62; }
+h2, h3, h4 { break-after: avoid; line-height: 1.25; color: #143b62; }
+h2 { margin: 17pt 0 9pt; font-size: 16pt; }
+h3 { margin: 15pt 0 6pt; font-size: 12pt; }
+p { margin: 6pt 0; widows: 2; orphans: 2; }
+li { margin-bottom: 4pt; }
+ul { padding-left: 19pt; margin: 6pt 0; }
+table { width: 100%; font-size: 10.5pt; break-inside: avoid; border-collapse: collapse; }
+th, td { border: .6pt solid #becad5; padding: 7pt; vertical-align: top; }
+td:first-child { width: 11%; font-weight: bold; }
+th { background: #e8f1f9; text-align: left; }
+a { color: #164e86; text-decoration: none; overflow-wrap: anywhere; }
+sup { line-height: 0; font-size: 8.3pt; }
+#notes, #resources { break-before: page; }
+.note { font-size: 10.5pt; line-height: 1.32; margin: 7pt 0; break-inside: avoid; }
+.note > a:first-child + a { font-weight: bold; }
+#resources { font-size: 10.5pt; }

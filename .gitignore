@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.streamlit/
+.idea/
+
+data/
+# Publish the two reference PDFs. Downloaded decisions remain local.
+/pdfs/*
+!/pdfs/Matter_of_Dhanasar.pdf
+!/pdfs/USCIS_Policy_Manual_6_F_5.pdf
+.venv/
+.pytest_cache/
+node_modules/
+*.part
+data_smoke/
+manifests_smoke/
+markdown_smoke/
+markdown/.obsidian/
+
+# Keep personal reviewer exports local.
+aao-review-*.json
+aao-review-*.csv
+review.html.part
+
+# Local distribution archives and settings
+/dist/
+.env
+.env.*

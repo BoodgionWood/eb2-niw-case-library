@@ -1,0 +1,5 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# The offline viewer embeds compressed case data. Review its sources in crawler/review_app/.
+/crawler/review.html -diff linguist-generated=true
